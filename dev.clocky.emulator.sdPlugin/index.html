@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neo Emulator · OpenDeck Sonic</title>
+  <link rel="icon" href="icon.svg"><link rel="stylesheet" href="panel.css">
+  <script defer src="panel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Neo Emulator</h1><p class="status"><i></i><span role="status">Connecting to Sonic…</span></p></div>
+      <button id="connection" type="button">Disconnect</button>
+    </header>
+    <section class="deck" aria-label="Stream Deck Neo">
+      <div class="keys" id="keys"></div>
+      <div class="strip">
+        <button class="touch" type="button" data-slot="8" aria-label="Left touch point" title="Left touch point (←)"><canvas width="1" height="1"></canvas></button>
+        <canvas class="infobar" id="infobar" width="248" height="58" aria-label="Neo Infobar"></canvas>
+        <button class="touch" type="button" data-slot="9" aria-label="Right touch point" title="Right touch point (→)"><canvas width="1" height="1"></canvas></button>
+      </div>
+    </section>
+    <footer><p><kbd>1</kbd> – <kbd>8</kbd> keys <span>·</span> <kbd>←</kbd> <kbd>→</kbd> touch points</p>
+      <p>Assign actions to <strong>Stream Deck Neo Emulator</strong> in Sonic.</p></footer>
+  </main>
+</body>
+</html>

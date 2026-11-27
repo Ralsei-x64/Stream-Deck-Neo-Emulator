@@ -1,0 +1,14 @@
+{
+  "Name": "Neo Emulator",
+  "Author": "Clocky",
+  "Version": "1.0.0",
+  "Description": "An interactive Stream Deck Neo for testing OpenDeck profiles.",
+  "Icon": "icon",
+  "DeviceNamespace": "ne",
+  "HasSettingsInterface": true,
+  "CodePath": "plugin.js",
+  "CodePathMac": "launch-mac",
+  "Nodejs": { "Version": "22" },
+  "OS": [{ "Platform": "mac" }, { "Platform": "windows" }, { "Platform": "linux" }],
+  "Actions": []
+}
