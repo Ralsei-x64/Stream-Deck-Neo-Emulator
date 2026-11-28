@@ -6,8 +6,11 @@ for (let i = 0; i < 8; i++) {
     button.className = "key";
     button.type = "button";
     button.dataset.slot = String(i);
-    button.title = "Key " + (i + 1);
-    button.setAttribute("aria-label", button.title);
+    const number = String(i + 1);
+    button.title = "Key " + number + " (press " + number + ")";
+    button.setAttribute("aria-label", "Key " + number);
+    button.setAttribute("aria-keyshortcuts", number);
+    button.disabled = true;
     const display = document.createElement("canvas");
     display.width = display.height = 96;
     button.append(display);
@@ -67,11 +70,19 @@ const pixels = document.querySelectorAll(".deck canvas");
 let stream, viewer, online = false, pending = Promise.resolve();
 const held = buttons.map(() => new Set());
 
-function setStatus(connected, text) {
-    online = connected;
-    status.textContent = text;
-    document.body.classList.toggle("connected", connected);
-    for (const button of buttons) button.disabled = !connected;
+const statusText = {
+    connecting: "Connecting to Sonic…",
+    connected: "Connected to Sonic",
+    reconnecting: "Reconnecting to Sonic…",
+    disconnected: "Disconnected",
+};
+function setStatus(state) {
+    if (online && state !== "connected") clearHeldKeys();
+    online = state === "connected";
+    document.body.dataset.state = state;
+    if (status.textContent !== statusText[state]) status.textContent = statusText[state];
+    for (const button of buttons) button.disabled = !online;
+    connection.textContent = state === "disconnected" ? "Connect" : "Disconnect";
 }
 function brightness(value) {
     for (const canvas of pixels) canvas.style.filter = "brightness(" + value / 100 + ")";
@@ -96,28 +107,26 @@ function press(slot, source, down) {
 function releaseAll() {
     held.forEach((sources, slot) => { for (const source of sources) press(slot, source, false); });
 }
-function forgetInput() {
-    viewer = null;
+function clearHeldKeys() {
+    keySlots.clear();
     held.forEach((sources, i) => { sources.clear(); buttons[i].classList.remove("pressed"); });
 }
 function disconnect() {
     stream?.close();
     stream = null;
-    forgetInput();
-    setStatus(false, "Disconnected");
-    connection.textContent = "Connect";
+    viewer = null;
+    setStatus("disconnected");
     for (const draw of [...screens, infobar]) draw(null);
 }
 function connect() {
     disconnect();
-    connection.textContent = "Disconnect";
-    setStatus(false, "Connecting to Sonic…");
+    setStatus("connecting");
     const source = new EventSource("events");
     stream = source;
     source.onerror = () => {
         if (source !== stream) return;
-        forgetInput();
-        setStatus(false, "Connection lost · reconnecting…");
+        viewer = null;
+        setStatus("reconnecting");
     };
     source.onmessage = ({ data }) => {
         if (source !== stream) return;
@@ -125,7 +134,7 @@ function connect() {
         if (message.viewer) viewer = message.viewer;
         if (message.state) {
             const state = message.state;
-            setStatus(state.connected, state.connected ? "Connected to Sonic" : "Connecting to Sonic…");
+            setStatus(state.connected ? "connected" : "connecting");
             state.keys.forEach((image, i) => screens[i](image));
             infobar(state.infobar);
             brightness(state.brightness);

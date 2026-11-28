@@ -1,27 +1,44 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neo Emulator · OpenDeck Sonic</title>
-  <link rel="icon" href="icon.svg"><link rel="stylesheet" href="panel.css">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="panel.css">
   <script defer src="panel.js"></script>
 </head>
-<body>
+<body data-state="connecting">
   <main>
     <header>
-      <div><h1>Neo Emulator</h1><p class="status"><i></i><span role="status">Connecting to Sonic…</span></p></div>
+      <div class="identity">
+        <span class="app-icon" aria-hidden="true"><img src="icon.svg" alt=""></span>
+        <div>
+          <h1>Neo Emulator</h1>
+          <p class="status"><span role="status">Connecting to Sonic…</span></p>
+        </div>
+      </div>
       <button id="connection" type="button">Disconnect</button>
     </header>
-    <section class="deck" aria-label="Stream Deck Neo">
-      <div class="keys" id="keys"></div>
-      <div class="strip">
-        <button class="touch" type="button" data-slot="8" aria-label="Left touch point" title="Left touch point (←)"><canvas width="1" height="1"></canvas></button>
-        <canvas class="infobar" id="infobar" width="248" height="58" aria-label="Neo Infobar"></canvas>
-        <button class="touch" type="button" data-slot="9" aria-label="Right touch point" title="Right touch point (→)"><canvas width="1" height="1"></canvas></button>
+
+    <div class="workbench">
+      <div class="surface">
+        <section class="deck" aria-label="Stream Deck Neo">
+          <div class="keys" id="keys"></div>
+          <div class="strip">
+            <button class="touch" type="button" data-slot="8" aria-label="Left touch point" aria-keyshortcuts="ArrowLeft" title="Left touch point (←)" disabled><canvas width="1" height="1"></canvas></button>
+            <canvas class="infobar" id="infobar" width="248" height="58" role="img" aria-label="Neo Infobar"></canvas>
+            <button class="touch" type="button" data-slot="9" aria-label="Right touch point" aria-keyshortcuts="ArrowRight" title="Right touch point (→)" disabled><canvas width="1" height="1"></canvas></button>
+          </div>
+        </section>
       </div>
-    </section>
-    <footer><p><kbd>1</kbd> – <kbd>8</kbd> keys <span>·</span> <kbd>←</kbd> <kbd>→</kbd> touch points</p>
-      <p>Assign actions to <strong>Stream Deck Neo Emulator</strong> in Sonic.</p></footer>
+      <div class="shortcuts" aria-label="Keyboard shortcuts">
+        <span><span class="keycaps"><kbd>1</kbd>–<kbd>8</kbd></span> Keys</span>
+        <span><span class="keycaps"><kbd>←</kbd><kbd>→</kbd></span> Touch points</span>
+      </div>
+    </div>
+
+    <footer>Assign actions to <strong>Stream Deck Neo Emulator</strong> in Sonic.</footer>
   </main>
 </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "Name": "Neo Emulator",
   "Author": "Clocky",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Description": "An interactive Stream Deck Neo for testing OpenDeck profiles.",
   "Icon": "icon",
   "DeviceNamespace": "ne",
